@@ -153,8 +153,9 @@ header.open .hamburger span:nth-child(3){transform:translateY(-7px) rotate(-45de
 .stat b{display:block;font-size:36px;color:var(--red);letter-spacing:.04em;font-weight:600}
 .stat span{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted);display:block;margin-top:8px;line-height:1.7;min-height:3.4em}
 .intro-visual{position:relative;padding:24px}
-.intro-visual::before{content:"";position:absolute;inset:0;border:1px solid var(--line);transform:translate(14px,14px)}
-.intro-visual img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92)}
+/* 线框以容器四边内缩 14px：图片内容盒从 24px 起，四周各留 10px，图片正好落在线框正中 */
+.intro-visual::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);transform:none}
+.intro-visual img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92);display:block;position:relative}
 
 
 /* ============ 工艺 ============ */
@@ -302,9 +303,9 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
   .stat{text-align:center}
   .stat b{line-height:1.25}
   .stat span{min-height:5.1em}
-  /* 图片左右留白对称，真正居中；右下装饰框同步缩小偏移 */
-  .intro-visual{max-width:100%;margin:0 auto;padding:0 6px 10px 6px}
-  .intro-visual::before{transform:translate(6px,6px)}
+  /* 移动端同样让图片落在线框正中：四边留白对称，线框比图片外扩 10px */
+  .intro-visual{max-width:100%;margin:0 auto;padding:16px}
+  .intro-visual::before{inset:6px;transform:none}
   .craft-head{margin-bottom:36px}
   .craft-head .vertical{display:none}
   .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
