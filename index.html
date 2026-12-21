@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>绒颜 · 扬州绒花缠花品牌</title>
- <meta name="baidu-site-verification" content="codeva-QB2sAhbNKv" />
-<meta name="description" content="绒颜，扬州绒花缠花品牌。以现代审美与传统技法结合制作绒花、缠花饰品，将古典东方美学融入日常穿搭。">
+<title>绒颜 RONGYAN · 让花开在鬓间</title>
+<meta name="description" content="绒颜，扬州绒花缠花品牌。以蚕丝为肉、铜丝为骨，让花开在鬓间。">
 <meta name="theme-color" content="#102028">
-<link rel="preload" as="image" href="img/ronghua.webp">
+<link rel="preload" as="image" href="img/hero.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102028'/%3E%3Cg fill='%23a5382f'%3E%3Cellipse cx='32' cy='21' rx='6' ry='11'/%3E%3Cellipse cx='32' cy='21' rx='6' ry='11' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='6' ry='11' transform='rotate(120 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='6' ry='11' transform='rotate(180 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='6' ry='11' transform='rotate(240 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='6' ry='11' transform='rotate(300 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e2c893'/%3E%3C/svg%3E">
 <script>
 /* 无脚本兜底：此处只做最少的事，主逻辑仍在文档底部 */
@@ -106,7 +105,7 @@ header.open .hamburger span:nth-child(3){transform:translateY(-7px) rotate(-45de
 /* ============ 首屏 ============ */
 /* 先给 vh 兜底（svh 在 iOS 15.4 以下不识别，缺了会导致首屏没有 min-height 而塌陷） */
 .hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;color:var(--paper);overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:var(--ink) url('img/ronghua.webp') center center/cover no-repeat;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
+.hero-bg{position:absolute;inset:0;background:var(--ink) url('img/hero.webp') center center/cover no-repeat;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,30,.72) 0%,rgba(10,24,30,.30) 46%,rgba(10,24,30,.12) 100%),linear-gradient(0deg,rgba(10,24,30,.55),transparent 38%)}
 .hero-inner{position:relative;z-index:2;padding-top:78px;width:min(var(--maxw),calc(100% - 48px));margin-inline:auto}
@@ -348,7 +347,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
 <header id="header">
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="绒颜 RONGYAN">
-      <img class="brand-logo" src="logo.png" alt="绒颜 RONGYAN">
+      <img class="brand-logo" src="logo.jpg" alt="绒颜 RONGYAN">
       <span><span class="brand-name">绒颜</span><span class="brand-en">RONGYAN · ART</span></span>
     </a>
     <nav class="menu navset" id="menu">
@@ -574,75 +573,75 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
 
     <!-- data-full 为可选大图：目前与缩略图同源，后续把同名大图放进去即可让灯箱真正放大细看；缺省时脚本回退到 img.src -->
     <div class="gallery-grid" id="grid">
-      <figure class="gitem" tabindex="0" role="button" aria-label="胭脂牡丹 · 绒花簪" data-cat="ronghua" data-full="img/gallery-2.webp"
-        data-title="胭脂牡丹 · 绒花簪"
-        data-desc="熟绒蚕丝 · 黄铜丝 · 绒条打尖传花">
-        <img src="img/gallery-2.webp" alt="胭脂牡丹绒花簪" loading="lazy">
+      <figure class="gitem" tabindex="0" role="button" aria-label="胭脂牡丹 · 绒花簪" data-cat="ronghua" data-full="img/ronghua-01.webp"
+        data-title="芍药 · 绒花摆件"
+        data-desc="熟绒蚕丝 · 铜丝">
+        <img src="img/ronghua-01.webp" alt="芍药 · 绒花摆件" loading="lazy">
+        <span class="zoom" aria-hidden="true">＋</span>
+        <figcaption class="overlay">
+          <span class="cat">绒花 · 摆件</span>
+          <span class="name">芍药</span>
+          <span class="name-en">精品</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem" tabindex="0" role="button" aria-label="鹅黄茉莉 · 绒花发梳" data-cat="ronghua" data-full="img/ronghua-02.webp"
+        data-title="九尾 · 绒花发夹"
+        data-desc="熟绒蚕丝 · 铜丝">
+        <img src="img/ronghua-02.webp" alt="九尾 · 绒花发夹" loading="lazy">
+        <span class="zoom" aria-hidden="true">＋</span>
+        <figcaption class="overlay">
+          <span class="cat">绒花 · 发夹</span>
+          <span class="name">九尾</span>
+          <span class="name-en">奇趣</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem" tabindex="0" role="button" aria-label="藕荷蔷薇 · 绒花胸花" data-cat="ronghua" data-full="img/ronghua-03.webp"
+        data-title="绣球 · 绒花发簪"
+        data-desc="熟绒蚕丝 · 铜丝">
+        <img src="img/ronghua-03.webp" alt="绣球 · 绒花发簪" loading="lazy">
         <span class="zoom" aria-hidden="true">＋</span>
         <figcaption class="overlay">
           <span class="cat">绒花 · 发簪</span>
-          <span class="name">胭脂牡丹</span>
-          <span class="name-en">Rouge Peony Velvet Hairpin</span>
+          <span class="name">绣球</span>
+          <span class="name-en">端庄</span>
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="鹅黄茉莉 · 绒花发梳" data-cat="ronghua" data-full="img/product-1.webp"
-        data-title="鹅黄茉莉 · 绒花发梳"
-        data-desc="熟绒蚕丝 · 黄铜梳背 · 细金丝花蕊">
-        <img src="img/product-1.webp" alt="鹅黄茉莉绒花发梳" loading="lazy">
+      <figure class="gitem" tabindex="0" role="button" aria-label="朱砂红梅 · 缠花步摇" data-cat="chanhua" data-full="img/chanhua-01.webp"
+        data-title="新婚 · 缠花胸针"
+        data-desc="桑蚕丝线 · 铜丝">
+        <img src="img/chanhua-01.webp" alt="新婚 · 缠花胸针" loading="lazy">
         <span class="zoom" aria-hidden="true">＋</span>
         <figcaption class="overlay">
-          <span class="cat">绒花 · 发梳</span>
-          <span class="name">鹅黄茉莉</span>
-          <span class="name-en">Ivory Jasmine Velvet Comb</span>
+          <span class="cat">缠花 · 胸针</span>
+          <span class="name">新婚</span>
+          <span class="name-en">火爆</span>
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="藕荷蔷薇 · 绒花胸花" data-cat="ronghua" data-full="img/gallery-3.webp"
-        data-title="藕荷蔷薇 · 绒花胸花"
-        data-desc="熟绒蚕丝 · 紫铜丝 · 层叠滚绒花瓣">
-        <img src="img/gallery-3.webp" alt="藕荷蔷薇绒花胸花" loading="lazy">
+      <figure class="gitem" tabindex="0" role="button" aria-label="月白玉兰 · 缠花耳饰" data-cat="chanhua" data-full="img/chanhua-02.webp"
+        data-title="桃喵 · 缠花头饰"
+        data-desc="桑蚕丝线 · 铜丝">
+        <img src="img/chanhua-02.webp" alt="桃喵 · 缠花头饰" loading="lazy">
         <span class="zoom" aria-hidden="true">＋</span>
         <figcaption class="overlay">
-          <span class="cat">绒花 · 胸花</span>
-          <span class="name">藕荷蔷薇</span>
-          <span class="name-en">Lotus-Rose Velvet Brooch</span>
+          <span class="cat">缠花 · 头饰</span>
+          <span class="name">桃喵</span>
+          <span class="name-en">可爱</span>
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="朱砂红梅 · 缠花步摇" data-cat="chanhua" data-full="img/chanhua.webp"
-        data-title="朱砂红梅 · 缠花步摇"
-        data-desc="桑蚕丝线 · 纸坯铜丝 · 鎏金珠链流苏">
-        <img src="img/chanhua.webp" alt="朱砂红梅缠花步摇" loading="lazy">
+      <figure class="gitem" tabindex="0" role="button" aria-label="秋香银杏 · 缠花发夹" data-cat="chanhua" data-full="img/chanhua-03.webp"
+        data-title="清心 · 缠花发簪"
+        data-desc="桑蚕丝线 · 铜丝">
+        <img src="img/chanhua-03.webp" alt="清心 · 缠花发簪" loading="lazy">
         <span class="zoom" aria-hidden="true">＋</span>
         <figcaption class="overlay">
-          <span class="cat">缠花 · 步摇</span>
-          <span class="name">朱砂红梅</span>
-          <span class="name-en">Vermilion Plum Wrapped-Silk Buyao</span>
-        </figcaption>
-      </figure>
-
-      <figure class="gitem" tabindex="0" role="button" aria-label="月白玉兰 · 缠花耳饰" data-cat="chanhua" data-full="img/gallery-1.webp"
-        data-title="月白玉兰 · 缠花耳饰"
-        data-desc="桑蚕丝线 · 纸坯铜丝 · 珍珠坠">
-        <img src="img/gallery-1.webp" alt="月白玉兰缠花耳饰" loading="lazy">
-        <span class="zoom" aria-hidden="true">＋</span>
-        <figcaption class="overlay">
-          <span class="cat">缠花 · 耳饰</span>
-          <span class="name">月白玉兰</span>
-          <span class="name-en">Moonwhite Magnolia Earrings</span>
-        </figcaption>
-      </figure>
-
-      <figure class="gitem" tabindex="0" role="button" aria-label="秋香银杏 · 缠花发夹" data-cat="chanhua" data-full="img/product-4.webp"
-        data-title="秋香银杏 · 缠花发夹"
-        data-desc="桑蚕丝线 · 鎏金铜丝 · 玛瑙珠">
-        <img src="img/product-4.webp" alt="秋香银杏缠花发夹" loading="lazy">
-        <span class="zoom" aria-hidden="true">＋</span>
-        <figcaption class="overlay">
-          <span class="cat">缠花 · 发夹</span>
-          <span class="name">秋香银杏</span>
-          <span class="name-en">Ginkgo Wrapped-Silk Hair Clip</span>
+          <span class="cat">缠花 · 发簪</span>
+          <span class="name">清心</span>
+          <span class="name-en">优雅</span>
         </figcaption>
       </figure>
     </div>
