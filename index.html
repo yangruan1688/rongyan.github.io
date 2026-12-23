@@ -278,7 +278,10 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
   html.js .menu a{width:100%;padding:15px 4px;border-bottom:1px solid rgba(197,162,103,.14);font-size:15px}
   html.js .menu a::after{display:none}
   .brand-name{font-size:19px}
-  .brand-en{display:none}
+  /* 手机端保留品牌小字：压缩字号与字距，避免与右侧汉堡/横向菜单争宽度 */
+  .brand-en{display:block;font-size:8px;letter-spacing:.2em;margin-top:4px;white-space:nowrap;opacity:.7}
+  /* 无 JS 兜底时右栏仍是五等分横向菜单，宽度不足才隐藏小字 */
+  html:not(.js) .brand-en{display:none}
   .hero{min-height:92vh;min-height:92svh}
   .hero-bg{background-position:62% center}
   .hero::after{background:linear-gradient(90deg,rgba(10,24,30,.82),rgba(10,24,30,.42) 70%,rgba(10,24,30,.2)),linear-gradient(0deg,rgba(10,24,30,.6),transparent 40%)}
