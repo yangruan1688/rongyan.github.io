@@ -13,9 +13,11 @@
 (function(){
   var d = document.documentElement;
   d.classList.add('js');
+  var done = false;
   /* 主脚本若被拦截或报错，兜底恢复内容可见，避免整页空白 */
-  setTimeout(function(){
-    if (d.classList.contains('ready')) return;   /* ready 由主脚本末尾添加，正常时不介入 */
+  window.__ryFallback = function(){
+    if (done || d.classList.contains('ready')) return;   /* ready 由主脚本末尾添加，正常时不介入 */
+    done = true;
     d.classList.remove('js');
     /* 主脚本可能执行到一半才报错：移除 js 类后移动端菜单回到静态布局，
        但它已写入的 inert / inline 定位 / 灯箱锁屏等状态必须一并复位，
@@ -38,7 +40,17 @@
     Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function(el){
       el.style.transitionDelay = ''; el.classList.add('in');
     });
-  }, 1200);
+  };
+  /* 不能用固定 1.2s 猜"主脚本挂了"：HTML 底部内联脚本在弱网/慢机/分包时可能晚于这个时间才解析到，
+     定时器先触发会误撤 js 类，露出无 JS 的五等分横向菜单（且随后主脚本又给它加上 inert，看得见却点不动）。
+     改由 load 事件准确判定"解析与同步脚本都已结束"，另留 5s 超时应对 load 迟迟不来；
+     主脚本一开头会 clearTimeout 并自愈式补回 js 类，双保险。 */
+  window.addEventListener('load', function(){ setTimeout(window.__ryFallback, 0); });
+  window.__ryFallbackTimer = setTimeout(window.__ryFallback, 5000);
+  /* 主脚本执行到一半报错时立即复位，不必等超时；只认脚本错误，忽略图片/iframe 等资源加载失败 */
+  window.addEventListener('error', function(e){
+    if (e.target === window && !d.classList.contains('ready')) window.__ryFallback();
+  });
 })();
 </script>
 <style>
@@ -715,6 +727,9 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
 <script>
 (function(){
   'use strict';
+  /* 主脚本已开始执行：取消头部兜底定时器；若慢解析时它已误触发，把渐进增强类补回来 */
+  clearTimeout(window.__ryFallbackTimer);
+  document.documentElement.classList.add('js');
   /* ---------- 导航 ---------- */
   var header = document.getElementById('header');
   var menu = document.getElementById('menu');
