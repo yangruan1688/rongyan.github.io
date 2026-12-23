@@ -291,7 +291,8 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
   .btn-row{justify-content:center}
   .hero-side{display:none}
   /* 手机端：继承全局 60s 旋转（与网页端一致），关闭 SVG 内部逐帧动画避免闪烁；尺寸与位置由脚本按文字行精确对齐 */
-  .hero-bloom{top:0;bottom:auto;right:auto;left:auto;width:32vw;opacity:.82;z-index:1}
+  /* 无脚本时用近似静态位；有脚本时 top/left/right/width/height 由 alignBloom 覆盖 */
+  .hero-bloom{top:22%;bottom:auto;right:4%;left:auto;width:32vw;opacity:.82;z-index:1}
   .hero-bloom svg{filter:none}
   /* 金环由 120 余个虚线点组成，随花缓转时会产生「快速流动」的频闪错觉，手机端隐藏 */
   .hero-bloom .bloom-swirl{display:none}
@@ -333,6 +334,9 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
   .craft-card{padding:30px 22px}
   .btn{padding:12px 20px;font-size:13px}
   .gallery-grid{gap:9px}
+  /* 长邮箱/电话不可断行会撑开 grid 子项，导致 ≤360px 时右侧被裁掉约 14px */
+  .contact-grid > *{min-width:0}
+  .info-line .v{min-width:0;overflow-wrap:anywhere}
 }
 @media (prefers-reduced-motion:reduce){
   /* 用 animation:none 关闭动效，不能用极短 duration + infinite，否则会变成疯狂旋转 */
@@ -577,7 +581,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
 
     <!-- data-full 为可选大图：目前与缩略图同源，后续把同名大图放进去即可让灯箱真正放大细看；缺省时脚本回退到 img.src -->
     <div class="gallery-grid" id="grid">
-      <figure class="gitem" tabindex="0" role="button" aria-label="胭脂牡丹 · 绒花簪" data-cat="ronghua" data-full="img/ronghua-01.webp"
+      <figure class="gitem" tabindex="0" role="button" aria-label="芍药 · 绒花摆件" data-cat="ronghua" data-full="img/ronghua-01.webp"
         data-title="芍药 · 绒花摆件"
         data-desc="熟绒蚕丝 · 铜丝">
         <img src="img/ronghua-01.webp" alt="芍药 · 绒花摆件" loading="lazy">
@@ -589,7 +593,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="鹅黄茉莉 · 绒花发梳" data-cat="ronghua" data-full="img/ronghua-02.webp"
+      <figure class="gitem" tabindex="0" role="button" aria-label="九尾 · 绒花发夹" data-cat="ronghua" data-full="img/ronghua-02.webp"
         data-title="九尾 · 绒花发夹"
         data-desc="熟绒蚕丝 · 铜丝">
         <img src="img/ronghua-02.webp" alt="九尾 · 绒花发夹" loading="lazy">
@@ -601,7 +605,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="藕荷蔷薇 · 绒花胸花" data-cat="ronghua" data-full="img/ronghua-03.webp"
+      <figure class="gitem" tabindex="0" role="button" aria-label="绣球 · 绒花发簪" data-cat="ronghua" data-full="img/ronghua-03.webp"
         data-title="绣球 · 绒花发簪"
         data-desc="熟绒蚕丝 · 铜丝">
         <img src="img/ronghua-03.webp" alt="绣球 · 绒花发簪" loading="lazy">
@@ -613,7 +617,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="朱砂红梅 · 缠花步摇" data-cat="chanhua" data-full="img/chanhua-01.webp"
+      <figure class="gitem" tabindex="0" role="button" aria-label="新婚 · 缠花胸针" data-cat="chanhua" data-full="img/chanhua-01.webp"
         data-title="新婚 · 缠花胸针"
         data-desc="桑蚕丝线 · 铜丝">
         <img src="img/chanhua-01.webp" alt="新婚 · 缠花胸针" loading="lazy">
@@ -625,7 +629,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="月白玉兰 · 缠花耳饰" data-cat="chanhua" data-full="img/chanhua-02.webp"
+      <figure class="gitem" tabindex="0" role="button" aria-label="桃喵 · 缠花头饰" data-cat="chanhua" data-full="img/chanhua-02.webp"
         data-title="桃喵 · 缠花头饰"
         data-desc="桑蚕丝线 · 铜丝">
         <img src="img/chanhua-02.webp" alt="桃喵 · 缠花头饰" loading="lazy">
@@ -637,7 +641,7 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
         </figcaption>
       </figure>
 
-      <figure class="gitem" tabindex="0" role="button" aria-label="秋香银杏 · 缠花发夹" data-cat="chanhua" data-full="img/chanhua-03.webp"
+      <figure class="gitem" tabindex="0" role="button" aria-label="清心 · 缠花发簪" data-cat="chanhua" data-full="img/chanhua-03.webp"
         data-title="清心 · 缠花发簪"
         data-desc="桑蚕丝线 · 铜丝">
         <img src="img/chanhua-03.webp" alt="清心 · 缠花发簪" loading="lazy">
@@ -685,11 +689,11 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
       </div>
       <div class="map-box reveal">
         <iframe id="mapFrame" title="高德地图 · 绒颜工作室（大运之舟）位置"
-          src="https://www.amap.com/ssr/embed/place?lng=119.422567&lat=32.326814&name=%E7%BB%92%E9%A2%9C%C2%B7%E7%BB%92%E8%8A%B1%E7%BC%A0%E8%8A%B1%E5%B7%A5%E4%BD%9C%E5%AE%A4%EF%BC%88%E5%A4%A7%E8%BF%90%E4%B9%8B%E8%88%9F%EF%BC%89&address=%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%89%AC%E5%B7%9E%E5%B8%82%E9%82%97%E6%B1%9F%E5%8C%BA%E6%89%AC%E5%AD%90%E6%B4%A5%E8%A1%97%E9%81%93%E5%90%B4%E5%B7%9E%E8%A5%BF%E8%B7%AF%E4%B8%8E%E6%89%AC%E5%AD%90%E6%B1%9F%E5%8D%97%E8%B7%AF%E4%BA%A4%E5%8F%89%E5%8F%A3%E8%A5%BF%E5%8D%97%E6%96%B9%E5%90%91%C2%B7%E5%A4%A7%E8%BF%90%E4%B9%8B%E8%88%9F&zoom=16&maptype=roadmap&platform=pc&src=rongyan-homepage"
+          src="https://www.amap.com/ssr/embed/place?lng=119.422567&amp;lat=32.326814&amp;name=%E7%BB%92%E9%A2%9C%C2%B7%E7%BB%92%E8%8A%B1%E7%BC%A0%E8%8A%B1%E5%B7%A5%E4%BD%9C%E5%AE%A4%EF%BC%88%E5%A4%A7%E8%BF%90%E4%B9%8B%E8%88%9F%EF%BC%89&amp;address=%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%89%AC%E5%B7%9E%E5%B8%82%E9%82%97%E6%B1%9F%E5%8C%BA%E6%89%AC%E5%AD%90%E6%B4%A5%E8%A1%97%E9%81%93%E5%90%B4%E5%B7%9E%E8%A5%BF%E8%B7%AF%E4%B8%8E%E6%89%AC%E5%AD%90%E6%B1%9F%E5%8D%97%E8%B7%AF%E4%BA%A4%E5%8F%89%E5%8F%A3%E8%A5%BF%E5%8D%97%E6%96%B9%E5%90%91%C2%B7%E5%A4%A7%E8%BF%90%E4%B9%8B%E8%88%9F&amp;zoom=16&amp;maptype=roadmap&amp;platform=pc&amp;src=rongyan-homepage"
           loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <div class="map-bar">
           <span class="map-meta"><span>高德地图实位 · 扬州市邗江区扬子津街道 · 大运之舟 (开业在即)</span><small>若地图未显示或提示拒绝访问，请点右侧在新窗口打开高德地图</small></span>
-          <a href="https://uri.amap.com/marker?position=119.422567,32.326814&name=%E5%A4%A7%E8%BF%90%E4%B9%8B%E8%88%9F%C2%B7%E7%BB%92%E9%A2%9C%E5%B7%A5%E4%BD%9C%E5%AE%A4&src=rongyan&coordinate=gaode&callnative=1" target="_blank" rel="noopener">在高德地图中打开 ↗</a>
+          <a href="https://uri.amap.com/marker?position=119.422567,32.326814&amp;name=%E5%A4%A7%E8%BF%90%E4%B9%8B%E8%88%9F%C2%B7%E7%BB%92%E9%A2%9C%E5%B7%A5%E4%BD%9C%E5%AE%A4&amp;src=rongyan&amp;coordinate=gaode&amp;callnative=1" target="_blank" rel="noopener">在高德地图中打开 ↗</a>
         </div>
       </div>
     </div>
@@ -787,7 +791,8 @@ footer{background:#0a161c;color:rgba(244,236,220,.62);padding:38px 0 34px}
     });
   });
   document.addEventListener('click', function(e){
-    if (header.classList.contains('open') && !header.contains(e.target)) closeMenu();
+    /* 点品牌回首页也要收起下拉：brand 在 header 内，单靠 !header.contains 会漏掉 */
+    if (header.classList.contains('open') && (!header.contains(e.target) || e.target.closest('.brand'))) closeMenu();
   });
   function onResize(){
     /* 切到桌面时清掉移动端的展开态，避免 header.open / aria-expanded 残留 */
